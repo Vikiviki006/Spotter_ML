@@ -43,3 +43,9 @@
 - Ran predict_december.py using deployment artifacts without retraining. Saved outputs/december_predictions.csv with all six fixed input columns preserved.
 - Unmodified score.py accepted 12,000 submission and 31 December predictions. Verified outputs/candidate_december.png decodes at 1922 × 626. Exact commands in outputs/scoring_summary.md. Spotter computes accuracy after submission.
 - Pending assessment report and walkthrough.
+
+## Task 7 complete
+
+- Created assessment_report.pdf from saved evidence without rerunning experiments. Rendered all five pages and verified the page 5 chart matches outputs/candidate_december.png pixel for pixel.
+- Renamed readme.md to README.md and documented setup, results, reproduction and submission. Checked requirements.txt pins against the installed Python 3.12 environment with an offline pip dry run.
+- Added loom_script.md with screen cues and a 2:35 target. Recording the camera-on walkthrough and submitting the link remain pending.
