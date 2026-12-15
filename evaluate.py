@@ -80,7 +80,7 @@ depth limits 6, 7 and 6 respectively, learning rate 0.06, at most 250 rounds and
 
 ## Reproduction
 
-Use Python 3.12 on Linux x86-64. Run `python -m pip install -r requirements-training.txt`.
+Use Python 3.12 on Linux x86-64. Run `python -m pip install -r requirements.txt`.
 Run `python evaluate.py` to reproduce this report from trusted saved artifacts.
 Each models/<candidate>.joblib contains model, seconds and selection predictions keyed by ID.
 All reloaded predictions matched the originals. The shared transformer is models/preprocessor.joblib.

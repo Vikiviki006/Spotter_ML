@@ -125,9 +125,9 @@ def main():
         lines.append(f"| {c} | {a.mean():.3f} | {b.mean():.3f} | {(b.mean()-a.mean())/a.std():+.3f} |")
     report = f"""# Freight data audit
 
-Run `python -m pip install -r requirements-eda.txt` then `python analyze.py` from the project root.
+Run `python -m pip install -r requirements.txt` then `python analyze.py` from the project root.
 
-The supplied assessment text, readme.md and score.py specify no accuracy metric. Spotter scores privately.
+The supplied assessment text, README.md and score.py specify no accuracy metric. Spotter scores privately.
 The local scorer checks IDs, positive finite predictions and the fixed December scenario.
 The referenced PDF was absent. The checkout uses root-level hyphenated filenames.
 

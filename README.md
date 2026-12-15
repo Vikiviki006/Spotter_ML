@@ -2,7 +2,7 @@
 
 Estimate the dollar rate of each freight load from shipment, route and calendar information. The submission covers 12,000 November–December 2025 loads.
 
-[Five-page assessment](assessment_report.pdf) · [Submission CSV](validation_predictions.csv) · [Official chart](outputs/candidate_december.png) · [Loom script](loom_script.md)
+[Five-page assessment](assessment_report.pdf) · [Submission CSV](validation_predictions.csv) · [Official chart](outputs/candidate_december.png)
 
 ## Results
 
@@ -13,7 +13,7 @@ Spotter calculates final accuracy after submission. The local selection metric w
 | September selection | 4,670 | $110.62 | $618.55 | 0.8351 | 4.57% |
 | Independent October test | 4,853 | $126.62 | $653.14 | 0.8174 | 5.88% |
 
-October predictions were low on 81.1% of loads, with a mean signed error of −$89.54. See [test analysis](outputs/test_summary.md). The deployment refit includes October and has no labeled future score.
+October predictions were low on 81.1% of loads, with a mean signed error of −$89.54. See [test metrics by equipment and distance](outputs/final_test_metrics.json). The deployment refit includes October and has no labeled future score.
 
 ## Setup
 
@@ -47,9 +47,8 @@ The first command joins predictions to validation-predictions-template.csv by lo
 | train.py, evaluate.py, optimize.py, test.py | Candidate fits, comparison, CatBoost selection and held-out testing |
 | models/ | Candidate files, best_model.cbm and preprocessor.joblib for testing, final_model.cbm and final_preprocessor.joblib for deployment |
 | outputs/ | Split IDs, diagnostics, charts, scores and verification logs |
-| PROGRESS.md | Decisions, results and artifact history |
 
-Keep all four supplied CSV inputs in the root with their original names. No manual edits are required. The pipeline treats nonpositive weights as missing, learns medians and category levels on training rows, and encodes unknown categories safely. It excludes load_id, quote_signal and market_index. See [EDA](outputs/eda_summary.md).
+Keep all four supplied CSV inputs in the root with their original names. No manual edits are required. The pipeline treats nonpositive weights as missing, learns medians and category levels on training rows, and encodes unknown categories safely. It excludes load_id, quote_signal and market_index. See [the data quality audit](outputs/data_quality_summary.csv).
 
 ## Reproduce training and evaluation
 
@@ -65,5 +64,3 @@ python predict.py --fit
 ```
 
 The split in outputs/splits.csv keeps dates intact. January–August supplies 38,477 training loads. September controls selection and early stopping. Keep October out of tuning. Use seed 42 where supported. The selected model uses MAE loss, depth 6, learning rate 0.08 and L2 regularization 3. After testing, the final command fits preprocessing and 218 selected trees on all labeled rows and writes submission predictions. Then run the December and scoring commands above. Fit times depend on hardware.
-
-For submission, include this repository, the CSV, the PDF with the official chart and a two-to-three-minute camera-on Loom link.

@@ -1,0 +1,38 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+catboost_info/
+*.tmp
+*.log
+.DS_Store
+~$*
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.secrets/
+
+# Additional local assessment copies
+/data/
+/private/
+/raw/
+
+# Local project notes and generated summaries
+/PROGRESS.md
+/loom_script.md
+/outputs/*_summary.md
+/outputs/final_verification.md
+/outputs/submission_validation.txt
+/models_backup/

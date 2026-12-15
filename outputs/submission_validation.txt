@@ -1,9 +1,0 @@
-PASS — score.py validate_predictions and exact CSV round trip
-Rows 12000, unique IDs 12000
-Exact header load_id,predicted_rate with no index
-All validation and template IDs matched in template order
-All rates numeric, finite and positive, with no clipping
-Minimum $190.08, maximum $6,653.97, mean $2,334.57
-Median $2,011.82, Pearson correlation with distance 0.9918
-Loaded models/final_model.cbm (218 trees) and models/final_preprocessor.joblib
-Unseen accuracy cannot be measured without labels.
