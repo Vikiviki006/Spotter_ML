@@ -16,3 +16,11 @@
 - September MAE in dollars ranked CatBoost 124.22, LightGBM 127.44, XGBoost 128.39, RandomForest 140.76 and Ridge 193.67. LightGBM led RMSE (617.12) and R² (0.8359). XGBoost led MAPE (5.32%).
 - Installed requirements-training.txt in /workspace/freight-env. train.py saved five candidates and one shared preprocessor under models/. evaluate.py verified reloaded predictions and wrote outputs/model_comparison.csv, outputs/model_comparison.png and outputs/training_summary.md.
 - Pending next assignment. October remains reserved.
+
+## Task 3 complete
+
+- Spotter metric undisclosed. Reused Task 2 CatBoost and models/preprocessor.joblib. Ran three CPU trials with September MAE early stopping. Run python optimize.py to reuse cached trial models and regenerate diagnostics.
+- Selected models/best_model.cbm (absolute loss, depth 6, learning rate 0.08, L2 3, 218 of 400 trees). September MAE fell from $124.22 to $110.62, beating stronger regularization ($126.97) and deeper absolute loss ($114.11). RMSE fell from $620.26 to $618.55.
+- Original median residual was +$2.70 approximately, with Dry Van overprediction and Flatbed/Reefer underprediction by median. The largest 47 misses contributed 39.2% of absolute error. Selected mean bias worsened from −$34.36 to −$69.38. Underprediction affected 69.5% of loads and 84% of flatbeds. Trips over 1,500 miles averaged −$122.50. Distance and log distance share 88.4% of importance and encode the same signal.
+- Train to September MAE gap widened from $7.43 to $19.99 ($90.62 train). Possible overfitting or time shift. September informed selection and cannot establish future performance.
+- Reload matched all 4,670 predictions. See outputs/optimization_results.csv, best_model_config.json, feature_importance.png, residual_analysis.png and residual_summary.csv. October evaluation and unseen predictions remain pending.
