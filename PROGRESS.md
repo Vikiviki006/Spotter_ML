@@ -30,3 +30,10 @@
 - Ran test.py once on all 4,853 held-out October IDs with the frozen model and preprocessor. Verified actual rates, predictions, metrics, both PNGs and single-record inference.
 - MAE $126.62 (+14.47% from September), RMSE $653.14, R² 0.8174, MAPE 5.88%. Underprediction affected 81.1% of loads. Mean bias −$89.54 overall and −$155.73 above 1,500 miles. Generalization weakened. No tuning or refit.
 - Saved outputs/test_predictions.csv, final_test_metrics.json, actual_vs_predicted.png, test_residuals.png and test_summary.md. October is now evaluated. Keep it out of tuning. Unseen predictions remain pending.
+
+## Task 5 complete
+
+- Ran python predict.py --fit on all 48,000 labeled loads with September's 218 retained trees, unchanged parameters and refitted preprocessing. Saved models/final_model.cbm and models/final_preprocessor.joblib separately from evaluation artifacts.
+- Plain python predict.py reproduced validation_predictions.csv byte-for-byte with unchanged model and transformer hashes. All 12,000 ordered IDs and positive finite rates passed score.py validate_predictions. See outputs/submission_validation.txt.
+- Rates ranged from $190.08 to $6,653.97 with mean $2,334.57. Distance correlation 0.9918 and range within historical labels support plausibility. No clipping. Unseen accuracy unknown.
+- Pending separate December chart and reporting tasks.
