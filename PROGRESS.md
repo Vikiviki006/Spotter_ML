@@ -37,3 +37,9 @@
 - Plain python predict.py reproduced validation_predictions.csv byte-for-byte with unchanged model and transformer hashes. All 12,000 ordered IDs and positive finite rates passed score.py validate_predictions. See outputs/submission_validation.txt.
 - Rates ranged from $190.08 to $6,653.97 with mean $2,334.57. Distance correlation 0.9918 and range within historical labels support plausibility. No clipping. Unseen accuracy unknown.
 - Pending separate December chart and reporting tasks.
+
+## Task 6 complete
+
+- Ran predict_december.py using deployment artifacts without retraining. Saved outputs/december_predictions.csv with all six fixed input columns preserved.
+- Unmodified score.py accepted 12,000 submission and 31 December predictions. Verified outputs/candidate_december.png decodes at 1922 × 626. Exact commands in outputs/scoring_summary.md. Spotter computes accuracy after submission.
+- Pending assessment report and walkthrough.
