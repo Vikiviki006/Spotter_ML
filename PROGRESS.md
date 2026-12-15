@@ -9,3 +9,10 @@
 - Use dates, geography, route, equipment, distance and shipment features. Exclude IDs, unstable quote_signal and shifted market_index. Preserve IDs for matching.
 - Verified finite 4,153-column matrices across splits, all 12,000 unseen loads and 31 December inputs. Verified split IDs and four PNGs. See outputs/eda_summary.md, outputs/data_quality_summary.csv and outputs/charts/.
 - Pending next assignment. Reserve October labels for final evaluation.
+
+## Task 2 complete
+
+- CPU-only comparison on the saved January–August and September partitions. No tuning, October scoring or final refit. No official accuracy metric available, so rank by MAE.
+- September MAE in dollars ranked CatBoost 124.22, LightGBM 127.44, XGBoost 128.39, RandomForest 140.76 and Ridge 193.67. LightGBM led RMSE (617.12) and R² (0.8359). XGBoost led MAPE (5.32%).
+- Installed requirements-training.txt in /workspace/freight-env. train.py saved five candidates and one shared preprocessor under models/. evaluate.py verified reloaded predictions and wrote outputs/model_comparison.csv, outputs/model_comparison.png and outputs/training_summary.md.
+- Pending next assignment. October remains reserved.
