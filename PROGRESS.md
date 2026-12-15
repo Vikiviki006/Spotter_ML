@@ -24,3 +24,9 @@
 - Original median residual was +$2.70 approximately, with Dry Van overprediction and Flatbed/Reefer underprediction by median. The largest 47 misses contributed 39.2% of absolute error. Selected mean bias worsened from −$34.36 to −$69.38. Underprediction affected 69.5% of loads and 84% of flatbeds. Trips over 1,500 miles averaged −$122.50. Distance and log distance share 88.4% of importance and encode the same signal.
 - Train to September MAE gap widened from $7.43 to $19.99 ($90.62 train). Possible overfitting or time shift. September informed selection and cannot establish future performance.
 - Reload matched all 4,670 predictions. See outputs/optimization_results.csv, best_model_config.json, feature_importance.png, residual_analysis.png and residual_summary.csv. October evaluation and unseen predictions remain pending.
+
+## Task 4 complete
+
+- Ran test.py once on all 4,853 held-out October IDs with the frozen model and preprocessor. Verified actual rates, predictions, metrics, both PNGs and single-record inference.
+- MAE $126.62 (+14.47% from September), RMSE $653.14, R² 0.8174, MAPE 5.88%. Underprediction affected 81.1% of loads. Mean bias −$89.54 overall and −$155.73 above 1,500 miles. Generalization weakened. No tuning or refit.
+- Saved outputs/test_predictions.csv, final_test_metrics.json, actual_vs_predicted.png, test_residuals.png and test_summary.md. October is now evaluated. Keep it out of tuning. Unseen predictions remain pending.
