@@ -1,5 +1,5 @@
 {
-  "model": "models/best_model.cbm",
+  "model": "models\\best_model.cbm",
   "official_metric": null,
   "rows": 4853,
   "train_MAE": 90.622105,

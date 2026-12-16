@@ -2,7 +2,7 @@
   "model": "CatBoostRegressor",
   "trial": "absolute",
   "metric": "September MAE (unofficial)",
-  "artifact": "models/best_model.cbm",
+  "artifact": "models\\best_model.cbm",
   "preprocessing": "models/preprocessor.joblib",
   "training_period": "2025-01 through 2025-08",
   "early_stopping_rounds": 25,
